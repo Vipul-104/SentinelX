@@ -1,0 +1,20 @@
+[
+  {
+    "section": "1910.179(j)(3)(iii)",
+    "text": "Periodic overhead or gantry crane inspection covers worn or cracked drums and sheaves.",
+    "terms": ["drum", "sheave"],
+    "scope": "crane"
+  },
+  {
+    "section": "1910.179(j)(2)(iv)",
+    "text": "Overhead or gantry crane hoist chain inspections cover wear, twisting, distortion and chain stretch, including end connections.",
+    "terms": ["chain"],
+    "scope": "crane"
+  },
+  {
+    "section": "1910.334(a)(2)",
+    "text": "For portable electrical equipment, check cords and plugs for damaged insulation, crushed jackets or missing pins. Hazardous damage calls for removal from use until repair and testing.",
+    "terms": ["cord", "plug"],
+    "scope": ""
+  }
+]
