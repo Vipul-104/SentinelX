@@ -1,6 +1,6 @@
 # SentinelX
 
-A Python portfolio MVP for reviewing machine readings and technician observations in one report. Sensor anomalies and spoken reports often arrive separately. SentinelX pairs a synthetic failure classifier with a searchable set of inspection references so reviewers can see what informed each result.
+SentinelX is a Python predictive maintenance system that combines sensor readings and technician observations in one report. Sensor anomalies and spoken reports often arrive separately. SentinelX pairs an XGBoost classifier trained on synthetic data with a searchable set of inspection references so reviewers can see what informed each result.
 
 ## Architecture and features
 
@@ -36,7 +36,7 @@ Alternatively create a Python 3.12 environment with `python -m venv .venv` and i
 
 Open http://127.0.0.1:8501 and try **Machine M-42 has a worn crane drum.** Select Generate health report. Try **Motor overheating** for insufficient evidence. Disable prediction for notes alone. Download JSON to retain a snapshot.
 
-- Default demo uses local keyword matching. Leave audio and semantic search off to avoid extra model downloads. The full dependency install includes PyTorch.
+- By default, SentinelX uses local keyword matching. Leave audio and semantic search off to avoid extra model downloads. The full dependency install includes PyTorch.
 - English WAV, FLAC or MP3 recordings up to one minute use Whisper tiny.en on CPU. SoundFile and SciPy decode and resample locally.
 - Semantic search downloads all-MiniLM-L6-v2 on first use and caches an in-memory FAISS index. Equipment terms restrict eligible sections before a cosine cutoff of 0.30. Embedding errors fall back to keyword search.
 - Optional generation requires copying .env.example to .env and setting OPENAI_API_KEY and OPENAI_MODEL. Enable summaries in the sidebar. API charges may apply. Only retrieved public passages go into the summary prompt. Scores and SHAP values come exclusively from the classifier.
@@ -56,9 +56,9 @@ This is same-row classification on synthetic data. The uncalibrated score does n
 
 ## Evidence and limitations
 
-data/guidance.json contains original paraphrases of public-domain US federal regulatory text from OSHA [1910.179(j)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179) and [1910.334(a)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334). These cover selected crane parts and portable electrical equipment. They are separate demonstrations from the AI4I machine. Sensor scores alone cannot identify applicable documentation.
+data/guidance.json contains original paraphrases of public-domain US federal regulatory text from OSHA [1910.179(j)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179) and [1910.334(a)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334). These cover selected crane parts and portable electrical equipment. These references are independent of the AI4I dataset. Sensor scores alone cannot identify applicable documentation.
 
-Term matching can miss synonyms or select irrelevant equipment. English rule-based extraction may miss IDs and negation. Verify transcripts and generated summaries. No real factory validation. Never use this demo to authorize work or equipment operation.
+Term matching can miss synonyms or select irrelevant equipment. English rule-based extraction may miss IDs and negation. Verify transcripts and generated summaries. No real factory validation. Never use SentinelX to authorize work or equipment operation.
 
 ## Screenshots
 

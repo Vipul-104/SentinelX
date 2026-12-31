@@ -16,7 +16,7 @@ padding:24px 32px;border-radius:10px;color:white">
 <h1 style="color:white;padding:8px 0">Machine health</h1>
 Review sensor risk, technician observations and inspection references.</div>""",
             unsafe_allow_html=True)
-st.caption("Synthetic AI4I demonstration • No real factory validation • Never use for operational clearance")
+st.caption("Trained on synthetic AI4I data • No real factory validation • Never use for operational clearance")
 
 with st.sidebar:
     st.header("Report settings")
@@ -25,7 +25,7 @@ with st.sidebar:
     key = bool(os.getenv("OPENAI_API_KEY"))
     generate = st.checkbox("Summarize evidence with OpenAI", disabled=not (key and guidance))
     st.caption("Only retrieved public excerpts go to OpenAI." if key else
-               "Local demo active. Add OPENAI_API_KEY to enable summaries.")
+               "Local mode active. Add OPENAI_API_KEY to enable summaries.")
     st.caption("First use of voice or semantic search downloads model weights.")
 
 left, right = st.columns(2, gap="large")
